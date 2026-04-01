@@ -1,0 +1,23 @@
+{
+  "name": "excel-course",
+  "version": "1.0.0",
+  "description": "Pure JavaScript excel application by Vladilen Minin",
+  "keywords": [
+    "js",
+    "javascript",
+    "excel"
+  ],
+  "license": "ISC",
+  "author": "Vladilen Minin <visneviy.secret@yandex.ru>",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "webpack",
+    "build": "webpack --mode production"
+  },
+  "private": true,
+  "devDependencies": {
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2"
+  }
+}
