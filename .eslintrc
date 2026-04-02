@@ -6,7 +6,11 @@
     "node": true
   },
   "rules": {
-    "semy": "off"
+    "semy": "off",
+    "object-curly-spacing": "off",
+    "quotes": "off",
+    "linebreak-style": "off",
+    "require-jsdoc": "off"
   },
   "extends": ["eslint:recommended", "google"]
 }
