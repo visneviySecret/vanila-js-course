@@ -1,0 +1,14 @@
+@use "../scss/variables" as *;
+@use "../scss/mixins" as *;
+
+.excel__toolbar {
+  border-bottom: 1px solid $border-color;
+  height: $toolbar-height;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+
+  & .button {
+    @include button(green);
+  }
+}
