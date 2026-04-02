@@ -43,23 +43,37 @@ module.exports = {
   devServer: {
     port: 3000,
     hot: isDev,
+    static: {
+      directory: path.resolve(__dirname, "public"),
+      watch: true,
+    },
+    watchFiles: {
+      paths: [path.resolve(__dirname, "src", "**/*")],
+      options: {
+        ignored: [path.resolve(__dirname, "dist", "**/*")],
+      },
+    },
   },
   plugins: [
-    new CleanWebpackPlugin(),
     new HTMLWebpackPlugin({
       template: "index.html",
-    }),
-    new CopyPlugin({
-      patterns: [
-        {
-          from: path.resolve(__dirname, "public/favicon.ico"),
-          to: path.resolve(__dirname, "dist"),
-        },
-      ],
     }),
     new MiniCssExtractPlugin({
       filename: fileName("css"),
     }),
+    ...(isProd ? [new CleanWebpackPlugin()] : []),
+    ...(isProd
+      ? [
+          new CopyPlugin({
+            patterns: [
+              {
+                from: path.resolve(__dirname, "public/favicon.ico"),
+                to: path.resolve(__dirname, "dist"),
+              },
+            ],
+          }),
+        ]
+      : []),
   ],
   module: {
     rules: [
