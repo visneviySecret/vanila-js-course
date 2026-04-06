@@ -11,7 +11,8 @@
     "quotes": "off",
     "linebreak-style": "off",
     "require-jsdoc": "off",
-    "semi": "off"
+    "semi": "off",
+    "indent": "off"
   },
   "extends": ["eslint:recommended", "google"]
 }
