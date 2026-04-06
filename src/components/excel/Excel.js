@@ -20,6 +20,6 @@ export class Excel {
   }
 
   render() {
-    this.$el.append(this.getRoot().$el)
+    this.$el.append(this.getRoot())
   }
 }
