@@ -13,8 +13,9 @@ const jsLoaders = () => {
     {
       loader: "babel-loader",
       options: {
-        targets: "defaults",
-        presets: [["@babel/preset-env"]],
+        targets: 'defaults',
+        presets: [['@babel/preset-env']],
+        plugins: ['@babel/plugin-transform-class-properties'],
       },
     },
   ];
