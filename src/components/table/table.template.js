@@ -18,23 +18,30 @@ export function createTable(rowsCount = 15) {
 }
 
 function toRow(content, index = '') {
+  const resize = index ? '<div class="row-resize" data-resize="row"></div>' : ''
   return `
-      <div class="row">
-          <div class="row-info">${index}</div>
-          <div class="row-data">${content}</div>
+      <div class="row" data-type="resizable" data-row=${index}>
+          <div class="row-info">
+            ${index}
+            ${resize}
+          </div>
+          <div class="row-data" data-type="content">${content}</div>
       </div>
     `
 }
 
-function toCol(col) {
+function toCol(col, index) {
   return `
-      <div class="column">${col}</div>
+      <div class="column" data-type="resizable" data-col=${index}>
+        ${col}
+        <div class="col-resize" data-resize="col" ></div>
+      </div>
     `
 }
 
-function toCell() {
+function toCell(el, index) {
   return `
-      <div class="cell" contenteditable=""></div>
+      <div class="cell" contenteditable="" data-col=${index} ></div>
     `
 }
 
