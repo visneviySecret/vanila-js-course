@@ -6,18 +6,18 @@ const CODES = {
 export function createTable(rowsCount = 15) {
   const colsCount = CODES.Z - CODES.A + 1
   const rows = []
-  const cols = new Array(colsCount).fill('').map(toChar).map(createCol).join('')
-  rows.push(createRow(cols))
+  const cols = new Array(colsCount).fill('').map(toChar).map(toCol).join('')
+  rows.push(toRow(cols))
 
   for (let i = 0; i < rowsCount; i++) {
-    const cells = new Array(colsCount).fill('').map(createCell).join('')
-    rows.push(createRow(cells, i + 1))
+    const cells = new Array(colsCount).fill('').map(toCell).join('')
+    rows.push(toRow(cells, i + 1))
   }
 
   return rows.join('')
 }
 
-function createRow(content, index = '') {
+function toRow(content, index = '') {
   return `
       <div class="row">
           <div class="row-info">${index}</div>
@@ -26,13 +26,13 @@ function createRow(content, index = '') {
     `
 }
 
-function createCol(col) {
+function toCol(col) {
   return `
       <div class="column">${col}</div>
     `
 }
 
-function createCell() {
+function toCell() {
   return `
       <div class="cell" contenteditable=""></div>
     `
