@@ -49,6 +49,10 @@ class Dom {
     return this.$el.getBoundingClientRect()
   }
 
+  find(selector) {
+    return $(this.$el.querySelector(selector))
+  }
+
   findAll(selector) {
     return this.$el.querySelectorAll(selector)
   }
@@ -57,6 +61,26 @@ class Dom {
     Object.keys(styles).forEach((key) => {
       this.$el.style[key] = styles[key]
     })
+  }
+
+  id(parse) {
+    if (parse) {
+      const parse = this.id().split(':')
+      return {
+        row: +parse[0],
+        col: +parse[1],
+      }
+    }
+    return this.data.id
+  }
+
+  addClass(className) {
+    this.$el.classList.add(className)
+    return this
+  }
+  removeClass(className) {
+    this.$el.classList.remove(className)
+    return this
   }
 }
 

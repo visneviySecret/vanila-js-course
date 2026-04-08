@@ -9,9 +9,9 @@ export function createTable(rowsCount = 15) {
   const cols = new Array(colsCount).fill('').map(toChar).map(toCol).join('')
   rows.push(toRow(cols))
 
-  for (let i = 0; i < rowsCount; i++) {
-    const cells = new Array(colsCount).fill('').map(toCell).join('')
-    rows.push(toRow(cells, i + 1))
+  for (let row = 0; row < rowsCount; row++) {
+    const cells = new Array(colsCount).fill('').map(toCell(row)).join('')
+    rows.push(toRow(cells, row + 1))
   }
 
   return rows.join('')
@@ -39,10 +39,18 @@ function toCol(col, index) {
     `
 }
 
-function toCell(el, index) {
-  return `
-      <div class="cell" contenteditable="" data-col=${index} ></div>
+function toCell(row) {
+  return function (el, col) {
+    return `
+      <div
+        class="cell"
+        contenteditable=""
+        data-type="cell"
+        data-col="${col}"
+        data-id="${row}:${col}"
+      ></div>
     `
+  }
 }
 
 function toChar(_, index) {
