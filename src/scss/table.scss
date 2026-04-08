@@ -1,6 +1,7 @@
 @use '../scss/variables' as *;
 
 .excel__table {
+  position: relative;
   font-size: 14px;
   overflow: auto;
   .row {
@@ -54,13 +55,14 @@
   }
   .col-resize,
   .row-resize {
+    z-index: 1000;
     position: absolute;
     background: $primary-color;
     transition: opacity 100ms;
     opacity: 0;
 
     &:hover {
-      opacity: 1;
+      opacity: 1 !important;
     }
   }
 
@@ -77,5 +79,9 @@
     width: 100%;
     height: 4px;
     cursor: row-resize;
+  }
+  .highlight {
+    position: absolute;
+    background-color: $primary-color;
   }
 }

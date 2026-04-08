@@ -1,6 +1,8 @@
 import { ExcelComponent } from '@core/ExcelComponent'
-import { createTable } from './table.template'
+import { createTable, getHightlight } from './table.template'
 import { $ } from '@core/dom.js'
+import { resizeHandler } from './table.resize'
+import { shouldResize } from './table.functions'
 
 export class Table extends ExcelComponent {
   static className = 'excel__table'
@@ -9,44 +11,33 @@ export class Table extends ExcelComponent {
     super($root, {
       listeners: ['mousedown'],
     })
+    this.$highlight = $.create('span', 'highlight')
   }
 
   toHTML() {
     return createTable()
   }
 
+  highlightOn(type, position) {
+    let options = getHightlight(type, position)
+    this.$highlight.css({ ...options, opacity: 1 })
+    this.$root.append(this.$highlight)
+  }
+
+  highlightOff() {
+    this.$highlight.css({
+      opacity: 0,
+    })
+  }
+
   onMousedown(event) {
-    if (event.target.dataset.resize) {
-      const $resizer = $(event.target)
-      const $parent = $resizer.closest('[data-type="resizable"]')
-      const coords = $parent.getCoords()
-      const type = $resizer.data.resize
-      let cells =
-        type === 'col'
-          ? this.$root.findAll(`[data-col="${$parent.data.col}"]`)
-          : []
-
-      document.onmousemove = (e) => {
-        if (type === 'col') {
-          const delta = e.pageX - coords.right
-          const value = coords.width + delta
-
-          cells.forEach((column) => {
-            column.style.width = value + 'px'
-          })
-        } else {
-          document.onmousemove = (e) => {
-            const delta = e.pageY - coords.bottom
-            const value = coords.height + delta
-            $parent.css({ height: value + 'px' })
-          }
-        }
-      }
-
-      document.onmouseup = () => {
-        document.onmousemove = null
-        cells = []
-      }
+    if (shouldResize(event)) {
+      resizeHandler(
+        this.$root,
+        event,
+        this.highlightOn.bind(this),
+        this.highlightOff.bind(this)
+      )
     }
   }
 }

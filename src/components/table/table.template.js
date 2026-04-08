@@ -48,3 +48,23 @@ function toCell(el, index) {
 function toChar(_, index) {
   return String.fromCharCode(index + CODES.A)
 }
+
+export function getHightlight(type, position) {
+  if (type === 'col') {
+    return {
+      top: 0,
+      left: position + 'px',
+      transform: 'translateX(-50%)',
+      height: '100%',
+      width: '2px',
+    }
+  } else {
+    return {
+      top: position + 'px',
+      left: 0,
+      transform: 'translateY(-50%)',
+      height: '2px',
+      width: '100%',
+    }
+  }
+}
