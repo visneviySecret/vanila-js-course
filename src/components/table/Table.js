@@ -30,6 +30,10 @@ export class Table extends ExcelComponent {
     super.init()
     const $cell = this.$root.find('[data-id="0:0"]')
     this.selection.select($cell)
+
+    this.$on('formula:input', (text) => {
+      this.selection.current.text(text)
+    })
   }
 
   highlightOn(type, position) {

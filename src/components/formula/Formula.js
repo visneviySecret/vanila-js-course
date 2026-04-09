@@ -19,8 +19,8 @@ export class Formula extends ExcelComponent {
   }
 
   onInput(event) {
-    console.log(this.$root)
-    console.log('Formula: onInput', event.target.textContent.trim())
+    const text = event.target.textContent.trim()
+    this.$emit('formula:input', text)
   }
 
   onClick() {}
