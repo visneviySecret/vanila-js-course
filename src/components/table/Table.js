@@ -9,9 +9,11 @@ import { directions, keyEvents } from './table.const'
 export class Table extends ExcelComponent {
   static className = 'excel__table'
 
-  constructor($root) {
+  constructor($root, options = {}) {
     super($root, {
       listeners: ['mousedown', 'keydown'],
+      name: 'Table',
+      ...options,
     })
     this.$highlight = $.create('span', 'highlight')
   }
