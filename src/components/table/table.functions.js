@@ -1,4 +1,5 @@
 import { range } from '@core/utils.js'
+import { directions } from './table.const'
 
 export function shouldResize(event) {
   return event.target.dataset.resize
@@ -17,4 +18,22 @@ export function matrix($current, $target) {
     cols.forEach((col) => acc.push(`${row}:${col}`))
     return acc
   }, [])
+}
+
+export function nextSelector(direction, { col, row }, limit) {
+  switch (direction) {
+    case directions.ArrowDown:
+      if (row + 1 < limit.row) row++
+      break
+    case directions.ArrowUp:
+      if (row > 0) row--
+      break
+    case directions.ArrowRight:
+      if (col < limit.col) col++
+      break
+    case directions.ArrowLeft:
+      if (col > 0) col--
+      break
+  }
+  return `[data-id="${row}:${col}"]`
 }

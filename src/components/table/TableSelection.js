@@ -11,7 +11,7 @@ export class TableSelection {
 
     this.group.push($cell)
     this.current = $cell
-    $cell.addClass(TableSelection.className)
+    $cell.focus().addClass(TableSelection.className)
   }
 
   clear() {

@@ -2,15 +2,16 @@ import { ExcelComponent } from '@core/ExcelComponent'
 import { createTable, getHightlight } from './table.template'
 import { $ } from '@core/dom.js'
 import { resizeHandler } from './table.resize'
-import { isCell, shouldResize, matrix } from './table.functions'
+import { isCell, shouldResize, matrix, nextSelector } from './table.functions'
 import { TableSelection } from './TableSelection'
+import { directions, keyEvents } from './table.const'
 
 export class Table extends ExcelComponent {
   static className = 'excel__table'
 
   constructor($root) {
     super($root, {
-      listeners: ['mousedown'],
+      listeners: ['mousedown', 'keydown'],
     })
     this.$highlight = $.create('span', 'highlight')
   }
@@ -60,6 +61,20 @@ export class Table extends ExcelComponent {
         this.highlightOn.bind(this),
         this.highlightOff.bind(this)
       )
+    }
+  }
+
+  onKeydown(event) {
+    const { key } = event
+    if (keyEvents.includes(key) && !event.shiftKey) {
+      event.preventDefault()
+      // TODO: hardcode
+      const limit = { col: 90 - 65, row: 15 }
+      const direction = directions[key]
+      const current = this.selection.current.id(true)
+      const next = nextSelector(direction, current, limit)
+      const $next = this.$root.find(next)
+      this.selection.select($next)
     }
   }
 }
