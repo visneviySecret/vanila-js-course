@@ -11,7 +11,7 @@ export class Table extends ExcelComponent {
 
   constructor($root, options = {}) {
     super($root, {
-      listeners: ['mousedown', 'keydown'],
+      listeners: ['mousedown', 'keydown', 'input'],
       name: 'Table',
       ...options,
     })
@@ -28,12 +28,19 @@ export class Table extends ExcelComponent {
 
   init() {
     super.init()
-    const $cell = this.$root.find('[data-id="0:0"]')
-    this.selection.select($cell)
+    this.selectCell(this.$root.find('[data-id="0:0"]'))
 
     this.$on('formula:input', (text) => {
       this.selection.current.text(text)
     })
+    this.$on('formula:enter', () => {
+      this.selection.current.focus()
+    })
+  }
+
+  selectCell($cell) {
+    this.selection.select($cell)
+    this.$emit('table:select', $cell)
   }
 
   highlightOn(type, position) {
@@ -51,6 +58,7 @@ export class Table extends ExcelComponent {
   onMousedown(event) {
     if (isCell(event)) {
       const $target = $(event.target)
+      this.$emit('table:select', $target)
 
       if (event.shiftKey) {
         const $cells = matrix(this.selection.current, $target).map((id) =>
@@ -70,6 +78,10 @@ export class Table extends ExcelComponent {
     }
   }
 
+  onInput(event) {
+    this.$emit('table:input', $(event.target))
+  }
+
   onKeydown(event) {
     const { key } = event
     if (keyEvents.includes(key) && !event.shiftKey) {
@@ -80,7 +92,7 @@ export class Table extends ExcelComponent {
       const current = this.selection.current.id(true)
       const next = nextSelector(direction, current, limit)
       const $next = this.$root.find(next)
-      this.selection.select($next)
+      this.selectCell($next)
     }
   }
 }
