@@ -5,6 +5,7 @@ import { resizeHandler } from './table.resize'
 import { isCell, shouldResize, matrix, nextSelector } from './table.functions'
 import { TableSelection } from './TableSelection'
 import { directions, keyEvents } from './table.const'
+import * as actions from '@/store/actions'
 
 export class Table extends ExcelComponent {
   static className = 'excel__table'
@@ -19,7 +20,7 @@ export class Table extends ExcelComponent {
   }
 
   toHTML() {
-    return createTable()
+    return createTable(20, this.store.getState())
   }
 
   prepare() {
@@ -55,6 +56,20 @@ export class Table extends ExcelComponent {
     })
   }
 
+  async resizeTable(event) {
+    try {
+      const data = await resizeHandler(
+        this.$root,
+        event,
+        this.highlightOn.bind(this),
+        this.highlightOff.bind(this)
+      )
+      this.$dispatch(actions.tableResize(data))
+    } catch (e) {
+      console.warn('Resize error: ', e)
+    }
+  }
+
   onMousedown(event) {
     if (isCell(event)) {
       const $target = $(event.target)
@@ -66,15 +81,10 @@ export class Table extends ExcelComponent {
         )
         this.selection.selectGroup($cells)
       } else {
-        this.selection.select($target)
+        this.selectCell($target)
       }
     } else if (shouldResize(event)) {
-      resizeHandler(
-        this.$root,
-        event,
-        this.highlightOn.bind(this),
-        this.highlightOff.bind(this)
-      )
+      this.resizeTable(event)
     }
   }
 

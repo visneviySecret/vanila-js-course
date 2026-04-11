@@ -3,8 +3,9 @@ import { createStore } from './core/createStore'
 import './scss/index.scss'
 import { rootReducer } from './store/rootReducer'
 import { storage } from '@core/utils'
+import { initialState } from './store/initialState'
 
-const store = createStore(rootReducer, storage('excel-state'))
+const store = createStore(rootReducer, initialState)
 
 store.subscribe((state) => {
   storage('excel-state', state)
