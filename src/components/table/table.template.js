@@ -5,14 +5,13 @@ const CODES = {
 const DEFAULT_WIDTH = 120
 const DEFAULT_HEIGHT = 24
 export function createTable(rowsCount = 15, state) {
-  const colState = state.colState || {}
   const rowState = state.rowState || {}
   const colsCount = CODES.Z - CODES.A + 1
   const rows = []
   const cols = new Array(colsCount)
     .fill('')
     .map(toChar)
-    .map(withWidthFrom(colState))
+    .map(withWidthFrom(state))
     .map(toCol)
     .join('')
   rows.push(toRow(cols))
@@ -20,7 +19,7 @@ export function createTable(rowsCount = 15, state) {
   for (let row = 0; row < rowsCount; row++) {
     const cells = new Array(colsCount)
       .fill('')
-      .map(withWidthFrom(colState))
+      .map(withWidthFrom(state))
       .map(toCell(row))
       .join('')
     rows.push(toRow(cells, row + 1, rowState))
@@ -53,26 +52,29 @@ function toCol({ col, index, width }) {
 }
 
 function toCell(row) {
-  return function ({ index: col, width }) {
+  return function ({ index: col, width, dataState }) {
+    const id = `${row}:${col}`
+    const data = dataState[id]
     return `
       <div
         class="cell"
         contenteditable=""
         data-type="cell"
         data-col="${col}"
-        data-id="${row}:${col}"
+        data-id="${id}"
         style="width: ${width}"
-      ></div>
+      >${data ?? ''}</div>
     `
   }
 }
 
-function withWidthFrom(colState) {
+function withWidthFrom(state) {
   return (col, index) => {
     return {
       col,
       index,
-      width: getWidth(colState, index),
+      width: getWidth(state.colState, index),
+      dataState: state.dataState,
     }
   }
 }
