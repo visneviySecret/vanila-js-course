@@ -90,6 +90,7 @@ export class Table extends ExcelComponent {
   }
 
   updateTextInStore(value) {
+    // TODO Возникает баг, курсор текста в поле формулы всегда ставиться в начало строки
     this.$dispatch(
       actions.changeText({
         id: this.selection.current.id(),

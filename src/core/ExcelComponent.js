@@ -6,6 +6,7 @@ export class ExcelComponent extends DomListener {
     this.name = options.name || ''
     this.store = options.store
     this.emitter = options.emitter
+    this.subscribe = options.subscribe || []
     this.unsubscribers = []
     this.storeSub = null
     this.prepare()
@@ -30,8 +31,10 @@ export class ExcelComponent extends DomListener {
     this.store.dispatch(action)
   }
 
-  $subscribe(fn) {
-    this.storeSub = this.store.subscribe(fn)
+  storeChanged() {}
+
+  isWatching(key) {
+    return this.subscribe.includes(key)
   }
 
   init() {
