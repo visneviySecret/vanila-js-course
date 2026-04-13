@@ -1,4 +1,4 @@
-import { CHANGE_TEXT, TABLE_RESIZE } from './types'
+import { CHANGE_TEXT, CHANGE_TITLE, TABLE_RESIZE } from './types'
 
 export function tableResize(data) {
   return {
@@ -10,6 +10,13 @@ export function tableResize(data) {
 export function changeText(text) {
   return {
     type: CHANGE_TEXT,
+    data: text,
+  }
+}
+
+export function changeTitle(text) {
+  return {
+    type: CHANGE_TITLE,
     data: text,
   }
 }

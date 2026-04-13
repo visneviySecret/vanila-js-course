@@ -12,12 +12,13 @@ class Dom {
   }
 
   text(text) {
-    if (typeof text === 'string') {
+    if (this.$el.tagName.toLowerCase() === 'div' && typeof text === 'string') {
       this.$el.textContent = text
       return this
     } else {
       if (this.$el.tagName.toLowerCase() === 'input') {
-        return this.$el.value.trim()
+        this.$el.value = text
+        return this
       }
       return this.$el.textContent.trim()
     }
