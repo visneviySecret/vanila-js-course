@@ -1,13 +1,19 @@
 import { storage } from '@core/utils'
-
+import { defaultStyles } from '@/constants.js'
 const defaultState = {
+  appTitle: 'Новая таблица',
   rowState: {},
   colState: {},
   dataState: {},
+  stylesState: {},
   currentText: '',
-  appTitle: 'Новая таблица',
+  currentStyles: defaultStyles,
 }
-
+const normalize = (state) => ({
+  ...state,
+  currentStyles: defaultStyles,
+  currentText: '',
+})
 export const initialState = storage('excel-state')
-  ? storage('excel-state')
+  ? normalize(storage('excel-state'))
   : defaultState

@@ -1,4 +1,10 @@
-import { CHANGE_TEXT, CHANGE_TITLE, TABLE_RESIZE } from './types'
+import {
+  CHANGE_TEXT,
+  CHANGE_TITLE,
+  CHANGE_STYLES,
+  TABLE_RESIZE,
+  APPLY_STYLE,
+} from './types'
 
 export function tableResize(data) {
   return {
@@ -18,5 +24,19 @@ export function changeTitle(text) {
   return {
     type: CHANGE_TITLE,
     data: text,
+  }
+}
+
+export function changeStyles(data) {
+  return {
+    type: CHANGE_STYLES,
+    data,
+  }
+}
+
+export function applyStyle(data) {
+  return {
+    type: APPLY_STYLE,
+    data,
   }
 }

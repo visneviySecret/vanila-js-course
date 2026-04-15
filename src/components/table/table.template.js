@@ -1,3 +1,4 @@
+import { toInlineStyles } from '@/core/utils'
 const CODES = {
   A: 65,
   Z: 90,
@@ -52,9 +53,10 @@ function toCol({ col, index, width }) {
 }
 
 function toCell(row) {
-  return function ({ index: col, width, dataState }) {
+  return function ({ index: col, width, dataState, stylesState }) {
     const id = `${row}:${col}`
     const data = dataState[id]
+    const styles = toInlineStyles(stylesState[id])
     return `
       <div
         class="cell"
@@ -62,7 +64,7 @@ function toCell(row) {
         data-type="cell"
         data-col="${col}"
         data-id="${id}"
-        style="width: ${width}"
+        style="${styles}; width: ${width}"
       >${data ?? ''}</div>
     `
   }
@@ -75,6 +77,7 @@ function withWidthFrom(state) {
       index,
       width: getWidth(state.colState, index),
       dataState: state.dataState,
+      stylesState: state.stylesState,
     }
   }
 }
