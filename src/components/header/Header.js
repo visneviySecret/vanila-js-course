@@ -1,5 +1,6 @@
 import { ExcelComponent } from '@core/ExcelComponent'
 import * as actions from '@/store/actions'
+import { defaultTitle } from '@/constants'
 
 export class Header extends ExcelComponent {
   static className = 'excel__header'
@@ -16,8 +17,6 @@ export class Header extends ExcelComponent {
 
   init() {
     super.init()
-    const $input = this.$root.find('input')
-    $input.text(this.store.getState().appTitle)
   }
 
   onInput(event) {
@@ -25,8 +24,9 @@ export class Header extends ExcelComponent {
   }
 
   toHTML() {
+    const title = this.store.getState().appTitle || defaultTitle
     return `
-    <input type="text" class="input" value="${this.inputValue}" />
+    <input type="text" class="input" value="${title}" />
 
     <div>
 

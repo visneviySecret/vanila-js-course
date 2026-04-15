@@ -1,7 +1,7 @@
 import { storage } from '@core/utils'
-import { defaultStyles } from '@/constants.js'
+import { defaultStyles, defaultTitle } from '@/constants.js'
 const defaultState = {
-  appTitle: 'Новая таблица',
+  appTitle: defaultTitle,
   rowState: {},
   colState: {},
   dataState: {},
