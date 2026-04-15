@@ -8,25 +8,28 @@ export class Formula extends ExcelComponent {
     super($root, {
       name: 'Formula',
       listeners: ['input', 'keydown'],
+      subscribe: ['currentText'],
       ...options,
     })
+    this.formulaValue = ''
   }
 
   toHTML() {
     return `
       <div class="info">fx</div>
-      <div id="formula" class="input" contenteditable spellcheck="false"></div>
+      <div id="formula" class="input" contenteditable spellcheck="false">${this.formulaValue}</div>
         `
   }
   init() {
     super.init()
     this.$formula = this.$root.find('#formula')
     this.$on('table:select', ($cell) => {
-      this.$formula.text($cell.text())
+      this.$formula.text($cell.data.value)
     })
-    this.$on('table:input', ($cell) => {
-      this.$formula.text($cell.text())
-    })
+  }
+
+  storeChanged({ currentText }) {
+    this.formulaValue = currentText
   }
 
   onInput(event) {

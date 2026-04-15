@@ -1,4 +1,6 @@
 import { ExcelComponent } from '@core/ExcelComponent'
+import * as actions from '@/store/actions'
+import { defaultTitle } from '@/constants'
 
 export class Header extends ExcelComponent {
   static className = 'excel__header'
@@ -6,13 +8,25 @@ export class Header extends ExcelComponent {
   constructor($root, options) {
     super($root, {
       name: 'Header',
+      listeners: ['input'],
+      subscribe: ['appTitle'],
       ...options,
     })
+    this.inputValue = ''
+  }
+
+  init() {
+    super.init()
+  }
+
+  onInput(event) {
+    this.$dispatch(actions.changeTitle(event.target.value))
   }
 
   toHTML() {
+    const title = this.store.getState().appTitle || defaultTitle
     return `
-    <input type="text" class="input" value="Новая таблица" />
+    <input type="text" class="input" value="${title}" />
 
     <div>
 
