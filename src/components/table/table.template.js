@@ -1,4 +1,5 @@
 import { toInlineStyles } from '@/core/utils'
+import { parse } from '@/core/parse'
 const CODES = {
   A: 65,
   Z: 90,
@@ -64,8 +65,9 @@ function toCell(row) {
         data-type="cell"
         data-col="${col}"
         data-id="${id}"
+        data-value="${data || ''}"
         style="${styles}; width: ${width}"
-      >${data ?? ''}</div>
+      >${parse(data) ?? ''}</div>
     `
   }
 }
