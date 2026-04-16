@@ -4,6 +4,7 @@ import {
   CHANGE_STYLES,
   TABLE_RESIZE,
   APPLY_STYLE,
+  CHANGE_DATE,
 } from './types'
 
 export function rootReducer(state, action) {
@@ -38,6 +39,8 @@ export function rootReducer(state, action) {
         [field]: val,
         currentStyles: { ...state.currentStyles, ...action.data.value },
       }
+    case CHANGE_DATE:
+      return { ...state, lastOpened: new Date().toJSON() }
     default:
       return state
   }

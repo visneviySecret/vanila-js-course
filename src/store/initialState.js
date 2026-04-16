@@ -7,6 +7,7 @@ const defaultState = {
   stylesState: {},
   currentText: '',
   currentStyles: defaultStyles,
+  lastOpened: new Date().toJSON(),
 }
 const normalize = (state) => ({
   ...state,

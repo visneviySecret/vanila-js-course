@@ -4,11 +4,13 @@ function toHTML(key) {
   const model = storage(key)
   const id = key.split(':')[1]
   const title = model.appTitle
-  const date = model.date
+  const date = model.lastOpened
+  const dateValue = new Date(date).toLocaleDateString()
+  const timeValue = new Date(date).toLocaleTimeString()
   return `
     <li class="db__record">
       <a href="#excel/${id}">${title}</a>
-      <strong>12.06.2020</strong>
+      <strong>${dateValue} ${timeValue}</strong>
     </li>
   `
 }

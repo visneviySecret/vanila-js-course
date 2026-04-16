@@ -1,5 +1,6 @@
 import { $ } from '@core/dom.js'
 import { ActiveRoute } from './ActiveRoute'
+import { DashboardPage } from '../../components/pages/DashboardPage'
 
 export class Router {
   constructor(selector, routes) {
