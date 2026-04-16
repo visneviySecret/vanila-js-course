@@ -10,16 +10,7 @@ const isDev = !isProd
 const fileName = (ext) => (isDev ? `[name].${ext}` : `[name].[hash].${ext}`)
 
 const jsLoaders = () => {
-  const loaders = [
-    {
-      loader: 'babel-loader',
-      options: {
-        targets: 'defaults',
-        presets: [['@babel/preset-env']],
-        plugins: ['@babel/plugin-transform-class-properties'],
-      },
-    },
-  ]
+  const loaders = ['babel-loader']
   // if (isDev) {
   //   loaders.push('eslint-loader')
   // }
