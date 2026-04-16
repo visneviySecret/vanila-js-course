@@ -48,3 +48,7 @@ export function debounce(fn, wait) {
 export function storageName(param) {
   return `excel:${param}`
 }
+
+export function preventDefault(event) {
+  event.preventDefault()
+}

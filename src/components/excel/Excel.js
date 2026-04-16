@@ -1,7 +1,8 @@
 import { $ } from '@core/dom'
-import { Emitter } from '../../core/Emitter'
-import { StoreSubscriber } from '../../core/StoreSubscriber'
+import { Emitter } from '@core/Emitter'
+import { StoreSubscriber } from '@core/StoreSubscriber'
 import * as actions from '@/store/actions'
+import { preventDefault } from '@core/utils'
 
 export class Excel {
   constructor(options) {
@@ -30,6 +31,9 @@ export class Excel {
   }
 
   init() {
+    if (process.env.NODE_ENV === 'production') {
+      document.addEventListener('contextmenu', preventDefault)
+    }
     this.subscriber.subscribeComponents(this.components)
     this.components.forEach((component) => component.init())
     this.store.dispatch(actions.changeDate())
@@ -38,5 +42,8 @@ export class Excel {
   destroy() {
     this.subscriber.unsubscribeFromStore()
     this.components.forEach((component) => component.destroy())
+    if (process.env.NODE_ENV === 'production') {
+      document.removeEventListener('contextmenu', preventDefault)
+    }
   }
 }
