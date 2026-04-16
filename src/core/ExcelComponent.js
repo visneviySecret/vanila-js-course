@@ -8,7 +8,6 @@ export class ExcelComponent extends DomListener {
     this.emitter = options.emitter
     this.subscribe = options.subscribe || []
     this.unsubscribers = []
-    this.storeSub = null
     this.prepare()
   }
 
@@ -44,6 +43,5 @@ export class ExcelComponent extends DomListener {
   destroy() {
     this.removeDOMListeners()
     this.unsubscribers.forEach((unsub) => unsub())
-    this.storeSub.unsubscribe()
   }
 }

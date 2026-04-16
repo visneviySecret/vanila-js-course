@@ -20,11 +20,13 @@ export class Router {
     this.changePageHandler()
   }
 
-  changePageHandler(event) {
+  changePageHandler() {
     if (this.page) {
       this.page.destroy()
     }
     const Page = this.routes[ActiveRoute.path]
+      ? this.routes[ActiveRoute.path]
+      : DashboardPage
     this.page = new Page(ActiveRoute.param)
     this.$placeholder.clear()
     this.$placeholder.append(this.page.getRoot())

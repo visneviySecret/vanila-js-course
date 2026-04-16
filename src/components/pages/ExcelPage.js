@@ -2,15 +2,17 @@ import { Excel, Header, Toolbar, Formula, Table } from '@/components'
 import { createStore } from '@core/createStore'
 import { rootReducer } from '@/store/rootReducer'
 import { storage, debounce } from '@core/utils'
-import { initialState } from '@/store/initialState'
 import { Page } from '@/core/Page'
+import { normalizeInitialState } from '@/store/initialState'
+import { storageName } from '@core/utils'
 
 export class ExcelPage extends Page {
   getRoot() {
-    const store = createStore(rootReducer, initialState)
-
+    const params = this.params || Date.now().toString()
+    const state = storage(storageName(params))
+    const store = createStore(rootReducer, normalizeInitialState(state))
     const stateListener = debounce((state) => {
-      storage('excel-state', state)
+      storage(storageName(params), state)
     }, 300)
 
     store.subscribe(stateListener)

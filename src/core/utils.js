@@ -44,3 +44,7 @@ export function debounce(fn, wait) {
     timeout = setTimeout(() => fn(...args), wait)
   }
 }
+
+export function storageName(param) {
+  return `excel:${param}`
+}
